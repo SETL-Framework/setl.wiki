@@ -1,4 +1,4 @@
-To start a project with dc-spark-framework, go and clone [this template](https://github.com/qxzzxq/setl-template).
+To start a project with **Setl**, go and clone [this template](https://github.com/qxzzxq/setl-template).
 
 Here we show a simple example of creating and saving a **Dataset[TestObject]**. The case class **TestObject** is defined as follows:
 
