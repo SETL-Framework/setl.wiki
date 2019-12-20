@@ -51,12 +51,6 @@ TBD
   - [Read cache strategy](SparkRepository-caching)
   - [Logging](Logging)
 
-## Contribution
-
-### Developer
-
-#### Unit test
-To run unit tests
 
 
 
