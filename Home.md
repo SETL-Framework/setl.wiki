@@ -1,6 +1,6 @@
 # SETL
 
-"**Data scientists' code**" is one of the most famous jokes on data scientists. As data scientists may not have a solid software engineering background, the quality of their code may vary a lot, which causes issues of reusability and maintainability in a production environment.
+"**Data scientists' code**" is one of the most popular jokes on data scientists. As data scientists may not have a solid software engineering background, the quality of their code may vary a lot, which causes issues of reusability and maintainability in a production environment.
 
 The initial idea of this project is to provide general coding guidelines and useful tools for all the ETL projects that use Apache Spark. We'd like to help all the data scientists and data analysts to well structure their code but with the least impact on the existing codebase. We want also to help them by removing all the non-business related code so that they can focus only on the core business logic, which is the most important part of an ETL project.
 
