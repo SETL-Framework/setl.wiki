@@ -25,10 +25,10 @@ val setl = Setl.builder()
   .getOrCreate()
 ```
 
-Or you can specify the config path of DCContext in your configuration file:
+Or you can specify the config path of Setl settings in your configuration file:
 ```scala
 val setl = Setl.builder()
-  .setDCContextConfigPath("path_of_context_configuration")
+  .setDCContextConfigPath("path_of_setl_configuration")
   .withDefaultConfigLoader() 
   .getOrCreate()
 ```
