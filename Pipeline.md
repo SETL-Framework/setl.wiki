@@ -1,5 +1,5 @@
 ### Handle workflow with Pipeline and Stage
-`Pipeline` and `Stage` will help us organise our job and handle the data transfer between different factories.
+`Pipeline` and `Stage` will help us organize our job and handle the data transfer between different factories.
 
 Imagine we have three data transformation jobs in an ETL application:
 1. Create an object `Product`
