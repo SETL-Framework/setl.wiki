@@ -2,11 +2,11 @@
 `Pipeline` and `Stage` will help us organize our job and handle the data transfer between different factories.
 
 Imagine we have three data transformation jobs in an ETL application:
-1. Create an object `Product`
-2. Create a dataset from step 1
-3. Add a new column to the dataset of step 2 and return a `Dataset[Product2]`
+1. Transformation 1: Create an object `Product`
+2. Transformation 2: Create a dataset of `Product` with the output of transformation 1
+3. Transformation 3: Add a new column to the dataset of transformation 2 and return a `Dataset[Product2]`
 
-This could be done with Pipeline, Stage and Factory
+This could be done with Pipeline, Stage, and Factory
 
 ```scala
 import com.jcdecaux.datacorp.spark.SparkSessionBuilder
