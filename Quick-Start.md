@@ -32,12 +32,10 @@ setl.setSparkRepository[TestObject]("testObjectRepository")
 ## Implementation of Factory
 
 ```scala
-class MyFactory() extends Factory[Dataset[TestObject]] {
-  // Retrieve the active spark session
-  val spark: SparkSession = SparkSession.getActiveSession.get
+class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
 
   @Delivery
-  var repo: SparkRepository[TestObject] = _
+  var repo: SparkRepository[TestObject] = _  // this repository will be delivered by the pipeline
   var output: Dataset[TestObject] = _
 
   override def read(): MyFactory.this.type = this
