@@ -15,6 +15,9 @@ In this project, the following tools are provided:
 ## Roadmap
 This framework is still in development. The following APIs may evolve quite often.
 
+- ~~Dec. 2019, open-source the framework~~
+- Jan. 2020, deployment in Maven Central Repository
+
 TBD
 
 ## Table of contents
