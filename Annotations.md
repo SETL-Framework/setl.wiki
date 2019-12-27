@@ -75,7 +75,7 @@ class Foo extends Factory[Something] {
   @Delivery(id = "id1")
   var input4: Array[String] = _
 
-  @Delivery(audoLoad = true)
+  @Delivery(autoLoad = true)
   var input5: Dataset[TestClass] = _
 
   @Delivery(autoLoad = true, condition = "col1 = 'A'", optional = true)
