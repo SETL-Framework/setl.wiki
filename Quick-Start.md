@@ -6,7 +6,7 @@ Here we show a simple example of creating and saving a **Dataset[TestObject]**. 
 case class TestObject(partition1: Int, partition2: String, clustering1: String, value: Long)
 ```
 ## Context initialization
-Suppose that we have a configuration file **local.conf** in `src/main/resources` with the following content that defines the target datastore to save our dataset:
+Suppose that we want to save our output into `src/main/resources/test_csv`. We can create a configuration file **local.conf** in `src/main/resources` with the following content that defines the target datastore to save our dataset:
 
 ```txt
 testObjectRepository {
