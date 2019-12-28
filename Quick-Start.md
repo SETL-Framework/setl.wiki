@@ -31,7 +31,7 @@ setl.setSparkRepository[TestObject]("testObjectRepository")
 ```
 
 ## Implementation of Factory
-We will create our `Dataset[TestObject]` inside a `Factory[Dataset[TestObject]]`. A `Factory[A]` should always produce an object of type `A`, and it contains 4 abstract methods that you need to implement:
+We will create our `Dataset[TestObject]` inside a `Factory[Dataset[TestObject]]`. A `Factory[A]` will always produce an object of type `A`, and it contains 4 abstract methods that you need to implement:
 - read
 - process
 - write
