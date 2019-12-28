@@ -1,4 +1,4 @@
-To start a project with **Setl**, go and clone [this template](https://github.com/qxzzxq/setl-template).
+You can find the code of this tuturial in [the starter template of SETL](https://github.com/qxzzxq/setl-template). Go and clone it :)
 
 Here we show a simple example of creating and saving a **Dataset[TestObject]**. The case class **TestObject** is defined as follows:
 
