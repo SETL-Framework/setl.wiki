@@ -62,7 +62,10 @@ class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
 ```
 
 ## Define the pipeline
-We we call `setl.newPipeline()`, **Setl** will instantiate a new **Pipeline** and configure all the registered repositories as inputs of the pipeline.
+
+To execute the factory, we must add it into a pipeline.
+
+We we call `setl.newPipeline()`, **Setl** will instantiate a new **Pipeline** and configure all the registered repositories as inputs of the pipeline. Then we call `addStage` to add our factory into the pipeline.
 
 ```scala
 val pipeline = setl
