@@ -19,6 +19,7 @@ testObjectRepository {
 }
 ```
 
+In our `App.scala` file, we register this data store:
 ```scala  
 val setl: Setl = Setl.builder()
   .withDefaultConfigLoader("local.conf")
