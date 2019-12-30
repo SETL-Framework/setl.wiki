@@ -40,8 +40,10 @@ We will create our `Dataset[TestObject]` inside a `Factory[Dataset[TestObject]]`
 ```scala
 class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
 
-  @Delivery
-  var repo: SparkRepository[TestObject] = _  // this repository will be delivered by the pipeline
+  // A repository is needed for writing data. 
+  // It will be delivered by the pipeline
+  @Delivery 
+  var repo: SparkRepository[TestObject] = _  
   var output: Dataset[TestObject] = _
 
   override def read(): MyFactory.this.type = this
