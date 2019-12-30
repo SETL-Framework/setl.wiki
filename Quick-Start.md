@@ -56,7 +56,7 @@ class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
   this
   }
   override def write(): MyFactory.this.type = {
-    repo.save(output)
+    repo.save(output)  // use the repository to save the output
     this
   }
   override def get(): Dataset[TestObject] = output
