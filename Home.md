@@ -7,9 +7,9 @@ The initial idea of this project is to provide general coding guidelines and use
 The target user groups of this framework are data analysts/scientists who work with Apache Spark, Hadoop, SQL DB, AWS, etc. I hope this framework could reduce the amount of non-business related code in your project.
 
 In this project, the following tools are provided:
-- A general Data Access Layer abstraction: **Connector**, **Repository**
-- A standardized API for general-purpose data transformation: **Factory**, **Transformer**
-- A general structure of ETL workflow management: **Pipeline**, **Stage**
+- A general structure of ETL workflow: **Pipeline**, **Stage**
+- A standardized Data Access Layer API: **Connector**, **Repository**
+- A standardized Data Transformation Layer API: **Factory**, **Transformer**
 - And other utilities to make the life easier
 
 ## Roadmap
