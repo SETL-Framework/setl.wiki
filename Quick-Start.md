@@ -2,7 +2,9 @@
 
 With SETL, an ETL application could be represented by a `Pipeline`. A `Pipeline` contains multiple `Stages`. In each stage, we could find one or several `Factories`.
 
-The class `Factory[T]` is an abstraction of a data transformation which will produce an object of type `T`. It has 4 methods (*read*, *process*, *write* and *get*) that should be implemented by the developer.
+The class `Factory[T]` is an abstraction of a data transformation that will produce an object of type `T`. It has 4 methods (*read*, *process*, *write* and *get*) that should be implemented by the developer.
+
+The class `SparkRepository[T]` is an abstraction of the data access layer. It could be used to read/write a `Dataset[T]` from/to a datastore. It should be defined in a configuration file.
 
 The entry point of a SETL project is the object `com.jcdecaux.setl.Setl`, which will handle the pipeline instantiation.
 
@@ -50,13 +52,17 @@ We will create our `Dataset[TestObject]` inside a `Factory[Dataset[TestObject]]`
 ```scala
 class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
 
-  // A repository is needed for writing data. 
-  // It will be delivered by the pipeline
+  // A repository is needed for writing data. It will be delivered by the pipeline
   @Delivery 
-  var repo: SparkRepository[TestObject] = _  
-  var output: Dataset[TestObject] = _
+  private[this] val repo = SparkRepository[TestObject]
 
-  override def read(): MyFactory.this.type = this
+  private[this] var output: Dataset[TestObject] = _
+
+  override def read(): MyFactory.this.type = {
+    // we don't need to read any data
+    this
+  }
+
   override def process(): MyFactory.this.type = {
     import spark.implicits._
     output = Seq(
@@ -65,11 +71,14 @@ class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
     ).toDS()
   this
   }
+
   override def write(): MyFactory.this.type = {
     repo.save(output)  // use the repository to save the output
     this
   }
+
   override def get(): Dataset[TestObject] = output
+
 }
 ```
 
