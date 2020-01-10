@@ -1,11 +1,21 @@
-You can find the code of this tuturial in [the starter template of SETL](https://github.com/qxzzxq/setl-template). Go and clone it :)
+## Basic concept
+
+With SETL, an ETL application could be represented by a `Pipeline`. A `Pipeline` contains multiple `Stages`. In each stage, we could find one or several `Factories`.
+
+The class `Factory[T]` is an abstraction of a data transformation which will produce an object of type `T`. It has 4 methods (*read*, *process*, *write* and *get*) that should be implemented by the developer.
+
+The entry point of a SETL project is the object `com.jcdecaux.setl.Setl`, which will handle the pipeline instantiation.
+
+
+## Show me some code
+You can find the following tutorial code in [the starter template of SETL](https://github.com/qxzzxq/setl-template). Go and clone it :)
 
 Here we show a simple example of creating and saving a **Dataset[TestObject]**. The case class **TestObject** is defined as follows:
 
 ```scala
 case class TestObject(partition1: Int, partition2: String, clustering1: String, value: Long)
 ```
-## Context initialization
+### Context initialization
 Suppose that we want to save our output into `src/main/resources/test_csv`. We can create a configuration file **local.conf** in `src/main/resources` with the following content that defines the target datastore to save our dataset:
 
 ```txt
@@ -19,10 +29,10 @@ testObjectRepository {
 }
 ```
 
-In our `App.scala` file, we register this data store:
+In our `App.scala` file, we build `Setl` and register this data store:
 ```scala  
 val setl: Setl = Setl.builder()
-  .withDefaultConfigLoader("local.conf")
+  .withDefaultConfigLoader()
   .getOrCreate()
 
 // Register a SparkRepository to context
@@ -30,7 +40,7 @@ setl.setSparkRepository[TestObject]("testObjectRepository")
 
 ```
 
-## Implementation of Factory
+### Implementation of Factory
 We will create our `Dataset[TestObject]` inside a `Factory[Dataset[TestObject]]`. A `Factory[A]` will always produce an object of type `A`, and it contains 4 abstract methods that you need to implement:
 - read
 - process
@@ -63,7 +73,7 @@ class MyFactory() extends Factory[Dataset[TestObject]] with HasSparkSession {
 }
 ```
 
-## Define the pipeline
+### Define the pipeline
 
 To execute the factory, we should add it into a pipeline.
 
@@ -75,7 +85,7 @@ val pipeline = setl
   .addStage[MyFactory]()
 ```
 
-## Run our pipeline
+### Run our pipeline
 ```scala
 pipeline.describe().run()
 ```
