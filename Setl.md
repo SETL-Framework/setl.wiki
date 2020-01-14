@@ -28,7 +28,7 @@ val setl = Setl.builder()
 Or you can specify the config path of Setl settings in your configuration file:
 ```scala
 val setl = Setl.builder()
-  .setDCContextConfigPath("path_of_setl_configuration")
+  .setSetlConfigPath("path_of_setl_configuration")
   .withDefaultConfigLoader() 
   .getOrCreate()
 ```
