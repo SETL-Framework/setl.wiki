@@ -100,3 +100,28 @@ pipeline.describe().run()
 ```
 
 The created dataset will be saved into `src/main/resources/test_csv`
+
+#### What's more?
+As our `MyFactory` produces a `Dataset[TestObject]`, it can be used by other factories of the same pipeline.
+
+```scala
+class AnotherFactory extends Factory[String] with HasSparkSession {
+
+  import spark.implicit._
+ 
+  @Delivery
+  val outputOfMyFactory = spark.emptyDataset[TestObject]
+
+  override def read(): AnotherFactory.this.type = ???
+  
+  override def process(): AnotherFactory.this.type = ???
+  
+  override def write(): AnotherFactory.this.type = {
+    outputOfMyFactory.show()
+    this
+  }
+  
+  override def get(): String = ???
+
+}
+```
