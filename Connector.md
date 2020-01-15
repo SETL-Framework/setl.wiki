@@ -24,20 +24,7 @@ trait Connector extends Logging {
 The **Connector** trait was inherited by two abstract classes: **FileConnector** and **DBConnector**
 
 ## Implementation
-```mermaid
-  graph TD;
-
-  Connector --> FileConnector;
-  Connector --> DBConnector;
-
-  FileConnector --> CSVConnector;
-  FileConnector --> JSONConnector;
-  Connector --> ExcelConnector;
-  FileConnector --> ParquetConnector;
-
-  DBConnector --> CassandraConnector;
-  DBConnector --> DynamoDBConnector;
-```
+![mermaid graph](https://mermaid.ink/img/eyJjb2RlIjoiICBncmFwaCBURDtcblxuICBDb25uZWN0b3IgLS0-IEZpbGVDb25uZWN0b3I7XG4gIENvbm5lY3RvciAtLT4gREJDb25uZWN0b3I7XG5cbiAgRmlsZUNvbm5lY3RvciAtLT4gQ1NWQ29ubmVjdG9yO1xuICBGaWxlQ29ubmVjdG9yIC0tPiBKU09OQ29ubmVjdG9yO1xuICBDb25uZWN0b3IgLS0-IEV4Y2VsQ29ubmVjdG9yO1xuICBGaWxlQ29ubmVjdG9yIC0tPiBQYXJxdWV0Q29ubmVjdG9yO1xuXG4gIERCQ29ubmVjdG9yIC0tPiBDYXNzYW5kcmFDb25uZWN0b3I7XG4gIERCQ29ubmVjdG9yIC0tPiBEeW5hbW9EQkNvbm5lY3RvcjsiLCJtZXJtYWlkIjp7InRoZW1lIjoiZGVmYXVsdCJ9fQ)
 
 ## FileConnector
 [**FileConnector**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/connector/FileConnector.scala) could be used to access files stored in the different file systems
