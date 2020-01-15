@@ -12,14 +12,6 @@ In this project, the following tools are provided:
 - A standardized Data Transformation Layer API: **Factory**, **Transformer**
 - And other utilities to make the life easier
 
-## Roadmap
-This framework is still in development. The following APIs may evolve quite often.
-
-- ~~Dec. 2019, open-source the framework~~
-- Jan. 2020, deployment in Maven Central Repository
-
-TBD
-
 ## Table of contents
 
 - [Quick start](Quick-Start)
