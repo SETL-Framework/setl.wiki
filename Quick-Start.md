@@ -102,7 +102,7 @@ pipeline.describe().run()
 The created dataset will be saved into `src/main/resources/test_csv`
 
 ### What's more?
-As our `MyFactory` produces a `Dataset[TestObject]`, it can be used by other factories of the same pipeline.
+As our `MyFactory` produces a `Dataset[TestObject]`, it can be used by other factories within the same pipeline.
 
 ```scala
 class AnotherFactory extends Factory[String] with HasSparkSession {
