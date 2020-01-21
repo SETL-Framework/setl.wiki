@@ -1,6 +1,6 @@
 # SETL
 
-SETL (Spark ETL, pronounced "settle") is an open-source Spark ETL framework that helps developers to structure ETL projects, modularize data transformation components and speed up the development.
+**SETL** (Spark ETL, pronounced "settle") is an open-source Spark ETL framework that helps developers to structure ETL projects, modularize data transformation components and speed up the development.
 
 "**Data scientists' code**" may be one of the most popular jokes on data scientists. As data scientists may not have a solid software engineering background, the quality of their code may vary a lot, which causes issues of reusability and maintainability in a production environment.
 
