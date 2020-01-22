@@ -33,7 +33,7 @@ class ProductFactory extends Factory[Product1] {
   override def get(): Product1 = output
 }
 
-class DatasetFactory(spark: SparkSession) extends Factory[Dataset[Product1]] {
+class DatasetFactory extends Factory[Dataset[Product1]] with HasSparkSession {
 
   import spark.implicits._
 
@@ -49,7 +49,7 @@ class DatasetFactory(spark: SparkSession) extends Factory[Dataset[Product1]] {
   override def get(): Dataset[Product1] = output
 }
 
-class DatasetFactory2(spark: SparkSession) extends Factory[Dataset[Product2]] {
+class DatasetFactory2 extends Factory[Dataset[Product2]] with HasSparkSession {
 
   @Delivery
   var ds: Dataset[Product1] = _  // ds should be produced by DatasetFactory, pipeline will handle the data transfer
@@ -79,8 +79,8 @@ val setl = Setl.builder()
 
 // Instantiate our classes
 val f1 = new ProductFactory
-val f2 = new DatasetFactory(context.spark)
-val f3 = new DatasetFactory2(context.spark)
+val f2 = new DatasetFactory
+val f3 = new DatasetFactory2
 
 setl
   .newPipeline()
