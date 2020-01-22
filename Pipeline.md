@@ -9,11 +9,11 @@ Imagine we have three data transformation jobs in an ETL application:
 This could be done with Pipeline, Stage, and Factory
 
 ```scala
-import com.jcdecaux.datacorp.spark.SparkSessionBuilder
-import com.jcdecaux.datacorp.spark.annotation.Delivery
-import com.jcdecaux.datacorp.spark.transformation.Factory
+import com.jcdecaux.setl.SparkSessionBuilder
+import com.jcdecaux.setl.annotation.Delivery
+import com.jcdecaux.setl.transformation.Factory
 import org.apache.spark.sql.{Dataset, SparkSession, functions}
-import com.jcdecaux.datacorp.spark.workflow.{Pipeline, Stage}
+import com.jcdecaux.setl.workflow.{Pipeline, Stage}
 
 // Define our class
 case class Product1(x: String)
