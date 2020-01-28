@@ -132,3 +132,63 @@ class AnotherFactory extends Factory[String] with HasSparkSession {
 
 }
 ```
+
+### Generate pipeline diagram
+You can generate a [Mermaid diagram](https://mermaid-js.github.io/mermaid/#/) by doing:
+```scala
+pipeline.showDiagram()
+```
+
+You will have some log like this:
+```
+--------- MERMAID DIAGRAM ---------
+classDiagram
+class MyFactory {
+  <<Factory[Dataset[TestObject]]>>
+  +Int
+  +SparkRepository[TestObject]
+}
+
+class DatasetTestObject {
+  <<Dataset[TestObject]>>
+  >partition1: Int
+  >partition2: String
+  >clustering1: String
+  >value: Long
+}
+
+DatasetTestObject <|.. MyFactory : Output
+class TestObjectContainerFactory {
+  <<Factory[Dataset[TestObjectContainer]]>>
+  +Dataset[TestObject]
+}
+
+class DatasetTestObjectContainerFinal {
+  <<Dataset[TestObjectContainer]>>
+  >id: String
+  >testObject: Seq[TestObject]
+}
+
+DatasetTestObjectContainerFinal <|.. TestObjectContainerFactory : Output
+class IntExternal {
+  <<Int>>
+  
+}
+
+class SparkRepositoryTestObjectExternal {
+  <<SparkRepository[TestObject]>>
+  
+}
+
+TestObjectContainerFactory <|-- DatasetTestObject : Input
+MyFactory <|-- IntExternal : Input
+MyFactory <|-- SparkRepositoryTestObjectExternal : Input
+
+------- END OF MERMAID CODE -------
+
+You can copy the previous code to a markdown viewer that supports Mermaid.
+
+Or you can try the live editor: https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiY2xhc3NEaWFncmFtXG5jbGFzcyBNeUZhY3Rvcnkge1xuICA8PEZhY3RvcnlbRGF0YXNldFtUZXN0T2JqZWN0XV0-PlxuICArSW50XG4gICtTcGFya1JlcG9zaXRvcnlbVGVzdE9iamVjdF1cbn1cblxuY2xhc3MgRGF0YXNldFRlc3RPYmplY3Qge1xuICA8PERhdGFzZXRbVGVzdE9iamVjdF0-PlxuICA-cGFydGl0aW9uMTogSW50XG4gID5wYXJ0aXRpb24yOiBTdHJpbmdcbiAgPmNsdXN0ZXJpbmcxOiBTdHJpbmdcbiAgPnZhbHVlOiBMb25nXG59XG5cbkRhdGFzZXRUZXN0T2JqZWN0IDx8Li4gTXlGYWN0b3J5IDogT3V0cHV0XG5jbGFzcyBUZXN0T2JqZWN0Q29udGFpbmVyRmFjdG9yeSB7XG4gIDw8RmFjdG9yeVtEYXRhc2V0W1Rlc3RPYmplY3RDb250YWluZXJdXT4-XG4gICtEYXRhc2V0W1Rlc3RPYmplY3RdXG59XG5cbmNsYXNzIERhdGFzZXRUZXN0T2JqZWN0Q29udGFpbmVyRmluYWwge1xuICA8PERhdGFzZXRbVGVzdE9iamVjdENvbnRhaW5lcl0-PlxuICA-aWQ6IFN0cmluZ1xuICA-dGVzdE9iamVjdDogU2VxW1Rlc3RPYmplY3RdXG59XG5cbkRhdGFzZXRUZXN0T2JqZWN0Q29udGFpbmVyRmluYWwgPHwuLiBUZXN0T2JqZWN0Q29udGFpbmVyRmFjdG9yeSA6IE91dHB1dFxuY2xhc3MgSW50RXh0ZXJuYWwge1xuICA8PEludD4-XG4gIFxufVxuXG5jbGFzcyBTcGFya1JlcG9zaXRvcnlUZXN0T2JqZWN0RXh0ZXJuYWwge1xuICA8PFNwYXJrUmVwb3NpdG9yeVtUZXN0T2JqZWN0XT4-XG4gIFxufVxuXG5UZXN0T2JqZWN0Q29udGFpbmVyRmFjdG9yeSA8fC0tIERhdGFzZXRUZXN0T2JqZWN0IDogSW5wdXRcbk15RmFjdG9yeSA8fC0tIEludEV4dGVybmFsIDogSW5wdXRcbk15RmFjdG9yeSA8fC0tIFNwYXJrUmVwb3NpdG9yeVRlc3RPYmplY3RFeHRlcm5hbCA6IElucHV0XG4iLCJtZXJtYWlkIjp7InRoZW1lIjoiZGVmYXVsdCJ9fQ==
+```
+
+Just copy the link into your browser 😄 
