@@ -42,6 +42,13 @@ setl.setSparkRepository[TestObject]("testObjectRepository")
 
 ```
 
+> If your SparkSession needs further configuration, you can put all the parameters into the config path `setl.config`, for example:
+> ```
+> setl.config {
+>   spark.app.name = "test_app"
+> }
+> ```
+
 ### Implementation of Factory
 We will create our `Dataset[TestObject]` inside a `Factory[Dataset[TestObject]]`. A `Factory[A]` will always produce an object of type `A`, and it contains 4 abstract methods that you need to implement:
 - read
