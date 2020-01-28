@@ -43,7 +43,7 @@ setl
   .setSparkRepository[MyClass]("anotherConfigPath", consumer = Seq[Class[MyFactory1], Class[MyFactory2])
 ```
 
-When you create a pipeline from DCContext, all the registered SparkRepositories will be passed into the delivery pool.
+When Setl creates a new pipeline, all the registered SparkRepositories will be passed into the delivery pool.
 
 To get a spark repository:
 ```scala
