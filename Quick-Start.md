@@ -133,7 +133,7 @@ class AnotherFactory extends Factory[String] with HasSparkSession {
 }
 ```
 
-### Generate pipeline diagram
+### Generate pipeline diagram (with v0.4.1+)
 You can generate a [Mermaid diagram](https://mermaid-js.github.io/mermaid/#/) by doing:
 ```scala
 pipeline.showDiagram()
