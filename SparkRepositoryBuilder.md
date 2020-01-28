@@ -22,9 +22,7 @@ csvConfiguration {
 
 Then you can use **ConfigLoader** to load your configuration file. By default it loads `application.conf`.
 ```scala
-object Properties extends ConfigLoader
-
-val repo = new SparkRepositoryBuilder[MyClass](Properties.getConfig("csvConfiguration"))
+val repo = new SparkRepositoryBuilder[MyClass](setl.configLoader.getConfig("csvConfiguration"))
   .setSpark(sparkSession)
   .getOrCreate()
 
