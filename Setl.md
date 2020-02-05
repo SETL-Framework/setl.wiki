@@ -34,7 +34,7 @@ val setl = Setl.builder()
 ```
 
 # Repository management
-**Setl** helps you to create and manage the [**SparkRepository**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/wikis/dal/Repository) of your application.
+**Setl** helps you to create and manage the [**SparkRepository**](https://github.com/JCDecaux/setl/wiki/Repository) of your application.
 
 To register spark repository:
 ```scala
@@ -67,7 +67,7 @@ class MyFactory extends Factory[Any] {
 ```
 
 # Connector management
-**Setl** handles [**Connectors**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/wikis/dal/Connector) in a similar way as it handles repositories. You can have as many connectors as possible as long as each of them has a different configuration path and delivery ID.
+**Setl** handles [**Connectors**](https://github.com/JCDecaux/setl/wiki/Connector) in a similar way as it handles repositories. You can have as many connectors as possible as long as each of them has a different configuration path and delivery ID.
 
 To register a connector:
 ```scala
@@ -96,7 +96,7 @@ class MyFactory extends Factory[Any] {
 ```
 
 # Pipeline management
-A new [**Pipeline**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/wikis/workflow/Pipeline) could be instantiated by calling `newPipeline()`. The newly created pipeline will by default contain all the registered repositories and connectors.
+A new [**Pipeline**](https://github.com/JCDecaux/setl/wiki/Pipeline) could be instantiated by calling `newPipeline()`. The newly created pipeline will by default contain all the registered repositories and connectors.
 
 ```scala
  val pipeline = setl.newPipeline()
