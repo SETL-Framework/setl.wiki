@@ -27,8 +27,7 @@ In this case, by applying the annotation `@CompoundKey(group, order)` before the
 ```scala
 case class MyTable(@CompoundKey("partition", "1") col1: String,
                    @CompoundKey("partition", "2") col2: String,
-                   @CompoundKey("clustering", "1") col3: String
-                  )
+                   @CompoundKey("clustering", "1") col3: String)
 ```
 
 With the above definition, when we try to save the following Dataset with **SparkRepository**, two additional columns will be added automatically.
