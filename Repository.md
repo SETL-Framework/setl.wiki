@@ -41,10 +41,7 @@ trait Repository[DT] {
 ```
 
 ## Implementation
-```mermaid
-graph TD;
-  Repository-->SparkRepository;
-```
+[![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVEQ7XG4gIFJlcG9zaXRvcnktLT5TcGFya1JlcG9zaXRvcnk7IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggVEQ7XG4gIFJlcG9zaXRvcnktLT5TcGFya1JlcG9zaXRvcnk7IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
     
 ## SparkRepository
 [**SparkRepository**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/repository/SparkRepository.scala) is an implementation of **Repository**. It uses [**Connector**](Connector) to access a given persistence storage.
