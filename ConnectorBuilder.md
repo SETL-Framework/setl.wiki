@@ -1,17 +1,15 @@
 ## Definition
-[**ConnectorBuilder**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/ConnectorBuilder.scala) provides a simplified way to create **Connector**.
+[**ConnectorBuilder**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/ConnectorBuilder.scala) provides a simplified way to create **Connector**.
 
 ## Usage
 You have two ways to instantiate a **ConnectorBuilder**:
 - with a *Typesafe* [**Config**](https://github.com/lightbend/config) object from a configuration file
-- with a [**Conf**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/config/Conf.scala) object from a `Map[String, String]`.
+- with a [**Conf**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/config/Conf.scala) object from a `Map[String, String]`.
 
 ### With Typesafe Config
 Firstly, you should create a configuration file in your project's resources directory.
 
 In this case, let's call it `application.conf`.
-
-![image](uploads/3346a401cee69a022c1847634a07e1d2/image.png)
 
 ```text
 csvConfiguration {
@@ -53,4 +51,4 @@ connector.write(df)
 ```
 
 ## Parameters
-Please refer to [Connector documentation](dal/Connector)
+Please refer to [Connector documentation](Connector)
