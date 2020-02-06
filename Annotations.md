@@ -1,5 +1,5 @@
 # Annotations
-There are several annotations that we defined in this framework to provide easy-to-use functionalities.
+There are several annotations that we defined in this framework to provide easy-to-use functionality.
 
 ## Repository related Annotations
 
