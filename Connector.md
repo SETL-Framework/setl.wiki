@@ -1,6 +1,6 @@
 ## Definition
 
-[**Connector**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/connector/Connector.scala) is a non-typed abstraction of data access layer (DAL) that provides read/write functionalities for Spark *DataFrame*.
+[**Connector**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/connector/Connector.scala) is a non-typed abstraction of data access layer (DAL) that provides read/write functionalities for Spark *DataFrame*.
 
 A basic connector is defined as follows:
 ```scala
