@@ -46,4 +46,4 @@ class MyFactory extend Factory[MyProduct] {
 
 By adding `@Delivery` to the variable **input**, the value of **input** will be automatically injected by **Pipeline**.
 
-For more information about dependency handling, read the [doc of **Pipeline**](workflow/Pipeline).
+For more information about dependency handling, read the [doc of **Pipeline**](Pipeline).
