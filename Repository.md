@@ -1,6 +1,6 @@
 # Definition
 
-[**Repository**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/repository/Repository.scala) is a higher level, typed abstraction (compared to **Connector**) of data access layer (DAL) that provides read/write functionalities. It acts as a bridge between a typed *Spark Dataset* and the persistence storage.
+[**Repository**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/repository/Repository.scala) is a higher level, typed abstraction (compared to **Connector**) of data access layer (DAL) that provides read/write functionalities. It acts as a bridge between a typed *Spark Dataset* and a data store.
 
 The basic repository is defined as follows:
 ```scala
