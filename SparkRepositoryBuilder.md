@@ -1,13 +1,11 @@
 ## Description
 
-Based on the same idea of [**ConnectorBuilder**](dal/ConnectorBuilder), [**SparkRepositoryBuilder**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/SparkRepositoryBuilder.scala) helps you creating easily your **SparkRepository** :ok_hand: 
+Based on the same idea of [**ConnectorBuilder**](ConnectorBuilder), [**SparkRepositoryBuilder**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/SparkRepositoryBuilder.scala) helps you creating easily your **SparkRepository** :ok_hand: 
 
 ## Usage
 Firstly, you should create a configuration file in your project's resources directory.
 
 In this case, let's call it `application.conf`.
-
-![image](uploads/3346a401cee69a022c1847634a07e1d2/image.png)
 
 ```text
 csvConfiguration {
@@ -31,4 +29,4 @@ repo.save(dataset)
 ```
 
 ## Parameters
-Please refer to [Connector documentation](dal/Connector)
+Please refer to [Connector documentation](Connector)
