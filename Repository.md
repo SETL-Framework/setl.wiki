@@ -1,6 +1,6 @@
 # Definition
 
-[**Repository**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/repository/Repository.scala) is a higher level, typed abstraction (compared to **Connector**) of data access layer (DAL) that provides read/write functionalities. It acts as a bridge between a typed *Spark Dataset* and the persistence storage.
+[**Repository**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/repository/Repository.scala) is a higher level, typed abstraction (compared to **Connector**) of data access layer (DAL) that provides read/write functionalities. It acts as a bridge between a typed *Spark Dataset* and the persistence storage.
 
 The basic repository is defined as follows:
 ```scala
@@ -47,7 +47,7 @@ graph TD;
 ```
     
 ## SparkRepository
-[**SparkRepository**](https://git.jcdecaux.com/DataCorp/dc-spark-sdk/blob/master/src/main/scala/com/jcdecaux/datacorp/spark/storage/repository/SparkRepository.scala) is an implementation of **Repository**. It uses [**Connector**](dal/Connector) to access a given persistence storage.
+[**SparkRepository**](https://github.com/JCDecaux/setl/tree/master/src/main/scala/com/jcdecaux/setl/storage/repository/SparkRepository.scala) is an implementation of **Repository**. It uses [**Connector**](../Connector) to access a given persistence storage.
 
 The following code show how to create a repository of a AWS DynamoDB table:
 ```scala
@@ -90,7 +90,7 @@ As we may observe, firstly the field **column1** is renamed to **col1** in the p
 
 This functionality could be useful in some cases where the number of key columns is limited (e.g. in DynamoDB)
 
-For more detail, refer to [Annotation doc](util/Annotations)
+For more detail, refer to [Annotation doc](../Annotations)
 
 ### Read cache
 You can make **SparkRepository** caching the last read data by setting `persistReadData` to *true*. Then SparkRepository will automatically cache the data by invoking the `persist(StorageLevel)` method of DataFrame. 
