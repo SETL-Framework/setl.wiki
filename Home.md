@@ -1,6 +1,6 @@
 ![logo](https://github.com/JCDecaux/setl/blob/master/images/logo_setl.png)
 -----------
-If you’re a **data scientist** or **data engineer**, this might sound familiar while working on an **ETL** project: 
+If you’re a **data scientist** or **data engineer**, this might sound familiar while working on **ETL** projects: 
 
 - Switching between multiple projects is a hassle 
 - Debugging others’ code is a nightmare
