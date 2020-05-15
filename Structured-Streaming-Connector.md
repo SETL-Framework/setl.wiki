@@ -1,3 +1,5 @@
+**StructuredStreamingConnector** is a new connector added since the version 0.4.3. It brings the Spark Structured Streaming API together with the Connector API. It allows users to manipulate streaming data like any other static connectors.
+ 
 Here is an implementation of the [word count program](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#quick-example) from the Spark structured streaming documentation:
 
 ```scala
@@ -12,7 +14,7 @@ Here is an implementation of the [word count program](https://spark.apache.org/d
   val output = Map(
     "storage" -> "STRUCTURED_STREAMING",
     "outputMode" -> "complete",
-    "format" -> "console",
+    "format" -> "console"
   )
 
   val spark = SparkSession
@@ -20,6 +22,7 @@ Here is an implementation of the [word count program](https://spark.apache.org/d
     .appName("StructuredNetworkWordCount")
     .master("local")
     .getOrCreate()
+
   import spark.implicits._
 
   val inputConnector = new ConnectorBuilder(Conf.fromMap(input)).getOrCreate()
