@@ -16,6 +16,7 @@ If you’re a **data scientist** or **data engineer**, this might sound familiar
   - [Connector](Connector)
     - [FileConnector](Connector#fileconnector)
     - [DBConnector](Connector#dbconnector)
+    - [StructuredStreamingConnector](Structured-Streaming-Connector)
   - [Repository](Repository)
   - [SparkRepositoryAdapter](SparkRepositoryAdapter)
   - [ConnectorBuilder](ConnectorBuilder)
